@@ -16,12 +16,12 @@ Prism serializes ordinary C# objects as Prism Binary, JSON, XML, YAML, TOML, or 
 
 ## Install
 
-Current release: **1.0.0.0**.
+Current release: **1.0.2**.
 
 Install Sunmeat.Prism from NuGet:
 
 ```shell
-dotnet add package Sunmeat.Prism --version 1.0.0
+dotnet add package Sunmeat.Prism --version 1.0.2
 ```
 
 Or install the latest available version:
