@@ -2,8 +2,11 @@
   <PropertyGroup>
     <TargetFrameworks>$(PrismFrameworks)</TargetFrameworks>
     <PackageId>Sunmeat.Prism</PackageId>
-    <Authors>Sunmeat</Authors>
-    <Version>0.1.0-alpha.1</Version>
+    <Authors>Олександр Загоруйко</Authors>
+    <Company>sunmeat.dev</Company>
+    <Copyright>Copyright © 2026 Oleksandr Zahoruiko (sunmeat.dev)</Copyright>
+    <Version>1.0.1</Version>
+    <PackageReleaseNotes>Fixed README rendering on NuGet.org.</PackageReleaseNotes>
     <Description>One object. Any format. Serialization for Prism Binary, JSON, XML, YAML, TOML, and CBOR.</Description>
     <PackageTags>serialization;binary;json;xml;yaml;toml;cbor</PackageTags>
     <PackageProjectUrl>https://sunmeat.dev/</PackageProjectUrl>
