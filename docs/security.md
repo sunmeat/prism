@@ -1,0 +1,11 @@
+# Security
+
+Prism bounds input length, expanded binary size, depth, collection length and total value count. Text and CBOR numeric literals may contain at most 4,096 characters. Binary parsing checks header fields, shape fingerprint, payload checksum, canonical varints, structural lengths, duplicate keys, allowed subtype indices and trailing data. Brotli decoding uses an output buffer capped by the checked expanded length. XML disables DTD and uses a null resolver. YAML uses events, rejects anchors and aliases before expansion, and refuses explicit tags. Built-in codecs bind only the given model and registered subtypes.
+
+Settings and model code are part of the application's trusted boundary. A model's constructor, accessors, comparer and converter can execute application code. Opting into non-public members expands that boundary. Untyped format conversion has no CLR contract and therefore has no way to apply model member exclusions. Use typed conversion when a model's exclusions must run.
+
+Use AES-GCM and an application-managed key for confidentiality and authenticity. Binary without AES-GCM transforms bytes and detects accidental corruption. Anyone with the specification can reverse the transform or regenerate the checksum. AES-GCM authenticates the complete binary header and protects the stored payload. File size and header metadata remain visible. Compressing attacker-controlled text next to secrets can leak information through output lengths if an attacker can observe repeated encrypted outputs.
+
+`PrismDataException` reports malformed documents and incompatible value representations, `PrismLimitException` reports explicit resource limits, `PrismAuthenticationException` reports binary key and authentication failures, and `PrismContractException` reports unsupported contracts and cycles. Parser and reflection errors are summarized without retaining source contents in exception messages. File-system and cancellation exceptions follow .NET behavior.
+
+Report potential security issues privately to the repository maintainer. Third-party dependencies keep their own licenses. The runtime codec packages are YamlDotNet (MIT), Tomlyn (BSD-2-Clause), and System.Formats.Cbor (MIT). These are compatible with Prism's MIT license.

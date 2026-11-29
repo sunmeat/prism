@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(PrismFrameworks)</TargetFrameworks>
+    <PackageId>Sunmeat.Prism</PackageId>
+    <Authors>Sunmeat</Authors>
+    <Version>0.1.0-alpha.1</Version>
+    <Description>One object. Any format. Serialization for Prism Binary, JSON, XML, YAML, TOML, and CBOR.</Description>
+    <PackageTags>serialization;binary;json;xml;yaml;toml;cbor</PackageTags>
+    <PackageProjectUrl>https://sunmeat.dev/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/sunmeat/prism</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>prism.png</PackageIcon>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Formats.Cbor" Version="10.0.15" />
+    <PackageReference Include="Tomlyn" Version="2.11.1" />
+    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../docs/prism.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

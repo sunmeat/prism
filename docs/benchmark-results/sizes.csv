@@ -1,0 +1,71 @@
+Scenario,Codec,Bytes
+Small,Prism Binary,46
+Small,Prism Brotli,46
+Small,System.Text.Json,59
+Small,Newtonsoft.Json,59
+Small,XmlSerializer,256
+Small,YamlDotNet,56
+Small,MessagePack,14
+Small,protobuf-net,24
+Small,MemoryPack,38
+Small,System.Formats.Cbor,17
+Large,Prism Binary,25741
+Large,Prism Brotli,7690
+Large,System.Text.Json,69607
+Large,Newtonsoft.Json,69607
+Large,XmlSerializer,128776
+Large,YamlDotNet,79598
+Large,MessagePack,24972
+Large,protobuf-net,34632
+Large,MemoryPack,44916
+Large,System.Formats.Cbor,26060
+100000Items,Prism Binary,1675275
+100000Items,Prism Brotli,558766
+100000Items,System.Text.Json,6366717
+100000Items,Newtonsoft.Json,6366717
+100000Items,XmlSerializer,11766886
+100000Items,YamlDotNet,7566708
+100000Items,MessagePack,1671402
+100000Items,protobuf-net,2466974
+100000Items,MemoryPack,2900026
+100000Items,System.Formats.Cbor,1705954
+LongStrings,Prism Binary,224043
+LongStrings,Prism Brotli,9702
+LongStrings,System.Text.Json,424054
+LongStrings,Newtonsoft.Json,232054
+LongStrings,XmlSerializer,224251
+LongStrings,YamlDotNet,248051
+LongStrings,MessagePack,224013
+LongStrings,protobuf-net,224021
+LongStrings,MemoryPack,224033
+LongStrings,System.Formats.Cbor,224016
+RepeatedStrings,Prism Binary,76350
+RepeatedStrings,Prism Brotli,11189
+RepeatedStrings,System.Text.Json,143716
+RepeatedStrings,Newtonsoft.Json,143716
+RepeatedStrings,XmlSerializer,232385
+RepeatedStrings,YamlDotNet,158707
+RepeatedStrings,MessagePack,77081
+RepeatedStrings,protobuf-net,89741
+RepeatedStrings,MemoryPack,105025
+RepeatedStrings,System.Formats.Cbor,78669
+Numbers,Prism Binary,493746
+Numbers,Prism Brotli,449197
+Numbers,System.Text.Json,1098288
+Numbers,Newtonsoft.Json,1098288
+Numbers,XmlSerializer,2098455
+Numbers,YamlDotNet,1298279
+Numbers,MessagePack,500008
+Numbers,protobuf-net,843589
+Numbers,MemoryPack,400028
+Numbers,System.Formats.Cbor,500008
+Deep,Prism Binary,347
+Deep,Prism Brotli,147
+Deep,System.Text.Json,1097
+Deep,Newtonsoft.Json,1097
+Deep,XmlSerializer,2274
+Deep,YamlDotNet,3074
+Deep,MessagePack,254
+Deep,protobuf-net,315
+Deep,MemoryPack,659
+Deep,System.Formats.Cbor,255
