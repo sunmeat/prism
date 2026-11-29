@@ -2,9 +2,9 @@
 
 # Sunmeat.Prism
 
-**One object. Any format.**
+**Один об’єкт. Будь-який формат.**
 
-Sunmeat.Prism серіалізує звичайні об’єкти C# у Prism Binary, JSON, XML, YAML, TOML і CBOR через єдиний API.
+Prism серіалізує звичайні об’єкти C# у Prism Binary, JSON, XML, YAML, TOML і CBOR через єдиний API.
 
 [![NuGet](https://img.shields.io/nuget/vpre/Sunmeat.Prism?label=NuGet)](https://www.nuget.org/packages/Sunmeat.Prism)
 [![CI](https://github.com/sunmeat/prism/actions/workflows/ci.yml/badge.svg)](https://github.com/sunmeat/prism/actions/workflows/ci.yml)
@@ -19,51 +19,86 @@ Sunmeat.Prism серіалізує звичайні об’єкти C# у Prism 
 dotnet add package Sunmeat.Prism --version 0.1.0-alpha.1
 ```
 
-Один пакет містить усі шість форматів і націлений на .NET 8, 9, 10 і 11. [Сумісність](docs/compatibility.md)
+Один пакет містить усі шість кодеків і підтримує .NET **8, 9, 10 і 11**. Пакет також можна зібрати з вихідного коду й установити локально. [Сумісність](docs/compatibility.md) · [Збирання та публікація пакета](docs/publishing.uk.md)
 
 ## Швидкий старт
 
 ```csharp
 using Sunmeat.Prism;
 
-var contact = new Contact { Name = "Олена 🌻", Age = 29, Token = "local-only" };
-var restored = Prism.Deserialize<Contact>(Prism.Serialize(contact));
-var json = Prism.FromJson<Contact>(Prism.ToJson(contact));
-var xml = Prism.FromXml<Contact>(Prism.ToXml(contact));
-var yaml = Prism.FromYaml<Contact>(Prism.ToYaml(contact));
-var toml = Prism.FromToml<Contact>(Prism.ToToml(contact));
-var cbor = Prism.FromCbor<Contact>(Prism.ToCbor(contact));
+var person = new Person { Name = "Олена 🌻", Age = 29, IsAdult = true, Password = "local-only" };
 
-public sealed class Contact
+byte[] binary = Prism.Serialize(person);
+Person restored = Prism.Deserialize<Person>(binary);
+
+var jsonCopy = Prism.FromJson<Person>(Prism.ToJson(person));
+var xmlCopy = Prism.FromXml<Person>(Prism.ToXml(person));
+var yamlCopy = Prism.FromYaml<Person>(Prism.ToYaml(person));
+var tomlCopy = Prism.FromToml<Person>(Prism.ToToml(person));
+var cborCopy = Prism.FromCbor<Person>(Prism.ToCbor(person));
+
+public sealed class Person
 {
     public string Name { get; set; } = "";
-    public int Age;
-    [NonSerialize] public string Token { get; set; } = "";
+    public int Age { get; set; }
+    public bool IsAdult;
+    [NonSerialize] public string Password { get; set; } = "";
 }
 ```
 
-За замовчуванням до контракту входять публічні поля й властивості, які можна відновити. `[NonSerialize]` виключає член моделі в обох напрямках.
+За замовчуванням Prism включає публічні поля та публічні властивості, які можна відновити під час десеріалізації. Атрибут `[NonSerialize]` виключає член моделі із серіалізації та десеріалізації в усіх форматах. Підтримуються позиційні записи (`record`), конструктори з параметрами, властивості з `init` і поширені незмінні колекції. [Правила контрактів](docs/compatibility.md)
 
-## Файли, шифрування і конвертація
+## Файли, шифрування та перетворення форматів
 
 ```csharp
 using System.Security.Cryptography;
 using Sunmeat.Prism;
 
-await Prism.SaveAsync(contact, "contact.yaml", cancellationToken: cancellationToken);
-var loaded = await Prism.LoadAsync<Contact>("contact.yaml", cancellationToken: cancellationToken);
-Prism.Save(contact, "contact.data", PrismFormat.Cbor);
+await Prism.SaveAsync(person, "person.yaml", cancellationToken: cancellationToken);
+var restored = await Prism.LoadAsync<Person>("person.yaml", cancellationToken: cancellationToken);
+Prism.Save(person, "person.data", PrismFormat.Cbor);
 
-var options = new PrismOptions { Compress = true, EncryptionKey = RandomNumberGenerator.GetBytes(32) };
-var encrypted = Prism.Serialize(contact, options);
-var decrypted = Prism.Deserialize<Contact>(encrypted, options);
+var options = new PrismOptions
+{
+    Compress = true,
+    EncryptionKey = RandomNumberGenerator.GetBytes(32)
+};
+byte[] encrypted = Prism.Serialize(person, options);
+var decrypted = Prism.Deserialize<Person>(encrypted, options);
 
-var xmlText = Prism.ConvertText(Prism.ToJson(contact), PrismFormat.Json, PrismFormat.Xml);
-var binary = Prism.Convert<Contact>(xmlText, PrismFormat.Xml, PrismFormat.Binary);
+string json = Prism.ToJson(person);
+string yaml = Prism.ConvertText(json, PrismFormat.Json, PrismFormat.Yaml);
+byte[] binary = Prism.Convert<Person>(json, PrismFormat.Json, PrismFormat.Binary);
 ```
 
-Prism Binary перевіряє схему CLR, підтримує Brotli й автентифіковане шифрування AES-GCM. Для конфіденційності використовуйте шифрування та зберігайте ключ окремо. TOML вимагає таблицю верхнього рівня, відхиляє `null` і значення, які неможливо записати зі збереженням точності. XML використовує словник елементів Prism. Цикли підтримуються лише в Prism Binary з увімкненим збереженням посилань і придатними до зміни типами. [Специфікація](docs/binary-format.md) · [Безпека](docs/security.md) · [Обмеження](docs/compatibility.md)
+Для незашифрованих бінарних даних Prism застосовує оборотне перетворення байтів. Для конфіденційності й перевірки автентичності використовуйте AES-GCM і зберігайте ключ окремо від документа. [Безпека](docs/security.md)
 
-## Розробка
+## Формати й обмеження
 
-Кодеки використовують спільні кешовані контракти. Нові формати можна додавати через `IPrismFormatCodec`, а спеціальні представлення типів — через `IPrismConverter`. Для внесення змін запустіть команди з англомовного README. Результати вимірювання часу, пам’яті та розміру наведено в документації. [Архітектура](docs/architecture.md) · [Вимірювання](docs/benchmarks.md) · [Публікація](docs/publishing.md) · [Ліцензія MIT](LICENSE)
+| Формат | Призначення |
+| --- | --- |
+| [Prism Binary](docs/binary-format.md) | Компактні дані зі строгою перевіркою схеми типів і підтримкою Brotli та AES-GCM |
+| [JSON](docs/json.md) | Об’єкти, масиви та значення JSON у кодуванні UTF-8 |
+| [XML](docs/xml.md) | XML-словник елементів Prism для представлення значень |
+| [YAML](docs/yaml.md) | Один документ з рядковими ключами й обмеженою схемою скалярних значень |
+| [TOML](docs/toml.md) | Таблиці TOML без `null`, зі збереженням точності чисел під час запису |
+| [CBOR](docs/cbor.md) | CBOR із визначеними довжинами, послідовностями байтів, великими цілими числами й десятковими дробами |
+
+Prism Binary — протокол альфа-версії. Зміни імен серіалізованих членів або їхнього представлення впливають на сумісність схеми. Для циклічних посилань потрібні змінювані типи та ввімкнене збереження посилань у Prism Binary. Кожен кодек має власні обмеження представлення. Перетворення між форматами спирається на спільну модель значень. Сумісність із Native AOT і trimming ще не перевірено. [Налаштування](docs/options.md) · [Сумісність](docs/compatibility.md)
+
+## Архітектура й внески
+
+Prism зіставляє моделі зі спільним набором контрактів, які кешуються. Кодеки працюють зі спільним представленням значень. Бінарний кодек використовує схему CLR, щоб записувати значення членів за позицією. Для розширення бібліотеки можна додати власний конвертер типу або кодек формату. [Архітектура](docs/architecture.md) · [Конвертери](docs/custom-converters.md)
+
+Використовуйте версію SDK із `global.json` і встановіть середовища виконання для всіх чотирьох цільових версій .NET. Перед відкриттям pull request виконайте ці команди з кореня репозиторію.
+
+```shell
+dotnet restore
+dotnet format --verify-no-changes --no-restore
+dotnet build -c Release
+dotnet test -c Release
+dotnet pack -c Release -o artifacts
+bash scripts/check-package.sh artifacts
+```
+
+Підтримуйте відповідність тестового бінарного зразка версії протоколу й документуйте зміни формату. Посібник із бенчмарків містить вхідні дані, виміряний час виконання, обсяг виділеної пам’яті й розміри результатів. [Бенчмарки](docs/benchmarks.md) · [Початок роботи](docs/getting-started.md) · [Публікація NuGet](docs/publishing.uk.md) · [Ліцензія MIT](LICENSE)

@@ -1,5 +1,7 @@
 # First NuGet publication
 
+[Українська інструкція зі збирання та публікації](publishing.uk.md)
+
 `Sunmeat.Prism` version `0.1.0-alpha.1` is a prerelease. The public NuGet flat-container endpoint returned HTTP 404 for this ID on 2026-11-29. That check confirms the lack of a visible package at that time. NuGet decides whether the publishing account may claim the ID during first publication.
 
 1. Obtain the repository owner's authorization to publish. Review the CI run and the tested `.nupkg` and `.snupkg` from the Linux job's `Sunmeat.Prism-packages` artifact.

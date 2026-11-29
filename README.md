@@ -101,4 +101,4 @@ dotnet pack -c Release -o artifacts
 bash scripts/check-package.sh artifacts
 ```
 
-Keep the binary fixture aligned with the protocol version and document wire changes. Benchmark inputs, measured timings, allocations and payload sizes are available in the benchmark guide. [Benchmarks](docs/benchmarks.md) · [Getting started](docs/getting-started.md) · [Publishing](docs/publishing.md) · [MIT license](LICENSE)
+Keep the binary fixture aligned with the protocol version and document wire changes. Benchmark inputs, measured timings, allocations and payload sizes are available in the benchmark guide. [Benchmarks](docs/benchmarks.md) · [Getting started](docs/getting-started.md) · [Publishing](docs/publishing.md) · [Публікація українською](docs/publishing.uk.md) · [MIT license](LICENSE)
