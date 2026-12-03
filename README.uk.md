@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/prism.png" width="96" alt="Логотип Sunmeat.Prism"></p>
+![Логотип Sunmeat.Prism](https://raw.githubusercontent.com/sunmeat/prism/main/docs/prism.png)
 
 # Sunmeat.Prism
 
@@ -6,14 +6,17 @@
 
 Prism серіалізує звичайні об’єкти C# у Prism Binary, JSON, XML, YAML, TOML і CBOR через єдиний API.
 
-[![NuGet](https://img.shields.io/nuget/vpre/Sunmeat.Prism?label=NuGet)](https://www.nuget.org/packages/Sunmeat.Prism)
+[![NuGet](https://img.shields.io/nuget/v/Sunmeat.Prism?label=NuGet)](https://www.nuget.org/packages/Sunmeat.Prism)
 [![CI](https://github.com/sunmeat/prism/actions/workflows/ci.yml/badge.svg)](https://github.com/sunmeat/prism/actions/workflows/ci.yml)
-[![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[English](README.md)
+[![MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/sunmeat/prism/blob/main/LICENSE)
+[![.NET](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010%20%7C%2011-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
+[![Підтримати розробку](https://img.shields.io/badge/Support_development-EA4AAA?logo=githubsponsors&logoColor=white)](https://sunmeat.dev/support)
+
+[English](https://github.com/sunmeat/prism/blob/main/README.md)
 
 ## Встановлення
 
-Перша запланована версія на NuGet — `1.0.2`. Запустіть цю команду після публікації.
+Поточна опублікована версія на NuGet — `1.0.2`. Встановіть її за допомогою .NET CLI.
 
 ```shell
 dotnet add package Sunmeat.Prism --version 1.0.2
@@ -102,3 +105,46 @@ bash scripts/check-package.sh artifacts
 ```
 
 Підтримуйте відповідність тестового бінарного зразка версії протоколу й документуйте зміни формату. Посібник із бенчмарків містить вхідні дані, виміряний час виконання, обсяг виділеної пам’яті й розміри результатів. [Бенчмарки](docs/benchmarks.md) · [Початок роботи](docs/getting-started.md) · [Публікація NuGet](docs/publishing.uk.md) · [Ліцензія MIT](LICENSE)
+
+---
+
+## Екосистема Sunmeat
+
+Незалежні бібліотеки .NET зі спільною філософією: простий API, модульність і відкритий код.
+
+| Бібліотека | Призначення | NuGet / Статус |
+| --- | --- | --- |
+| [Sunmeat.Prism](https://github.com/sunmeat/prism) **(цей проєкт)** | Серіалізація та перетворення форматів | [NuGet](https://www.nuget.org/packages/Sunmeat.Prism) |
+| [Sunmeat.Pulse](https://github.com/sunmeat/pulse) | Структуроване логування | [NuGet](https://www.nuget.org/packages/Sunmeat.Pulse) |
+| [Sunmeat.Nexus](https://github.com/sunmeat/nexus) | HTTP-запити та взаємодія з API | [NuGet](https://www.nuget.org/packages/Sunmeat.Nexus) |
+| [Sunmeat.Lens](https://github.com/sunmeat/lens) | Аналіз коду та візуалізація архітектури | [NuGet](https://www.nuget.org/packages/Sunmeat.Lens) · [Roslyn](https://www.nuget.org/packages/Sunmeat.Lens.Roslyn) · [Raster](https://www.nuget.org/packages/Sunmeat.Lens.Raster) |
+| [Sunmeat.Guard](https://github.com/sunmeat/guard) | Валідація та перевірка аргументів | [NuGet](https://www.nuget.org/packages/Sunmeat.Guard) |
+| [Sunmeat.Diff](https://github.com/sunmeat/diff) | Порівняння даних і патчі | [NuGet](https://www.nuget.org/packages/Sunmeat.Diff) |
+| [Sunmeat.Morph](https://github.com/sunmeat/morph) | Зіставлення та перетворення об’єктів | [NuGet](https://www.nuget.org/packages/Sunmeat.Morph) |
+| [Sunmeat.Forge](https://github.com/sunmeat/forge) | Синтетичні та тестові дані | [NuGet](https://www.nuget.org/packages/Sunmeat.Forge) |
+| [Sunmeat.Signal](https://github.com/sunmeat/signal) | Багатоканальні сповіщення | [NuGet](https://www.nuget.org/packages/Sunmeat.Signal) · [Extensions.DependencyInjection](https://www.nuget.org/packages/Sunmeat.Signal.Extensions.DependencyInjection) |
+| [Sunmeat.Vault](https://github.com/sunmeat/vault) | Криптографія та зберігання секретів | [NuGet](https://www.nuget.org/packages/Sunmeat.Vault) |
+| [Sunmeat.Portal](https://github.com/sunmeat/portal) | Файлові системи, сховища та резервні копії | Не в публічному каталозі |
+| [Sunmeat.Scribe](https://github.com/sunmeat/scribe) | Створення та обробка документів | У розробці |
+| [Sunmeat.Flux](https://github.com/sunmeat/flux) | Внутрішньопроцесний Mediator, CQRS та Event Bus | У розробці |
+| [Sunmeat.Synapse](https://github.com/sunmeat/synapse) | Єдиний API для ШІ та маршрутизація моделей | У розробці |
+
+[Усі опубліковані пакети](https://www.nuget.org/profiles/sunmeat) · [Сайт екосистеми](https://sunmeat.dev/)
+
+---
+
+## ❤️ Підтримайте проєкт
+
+Добровільна підтримка допомагає розвивати бібліотеку, документацію та тести.
+
+[![Підтримати розробку](https://img.shields.io/badge/Support_development-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://sunmeat.dev/support)
+[![Patreon](https://img.shields.io/badge/Patreon-000000?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/sunmeat)
+[![Monobank](https://img.shields.io/badge/Monobank-181717?style=for-the-badge&logoColor=white)](https://send.monobank.ua/2YRyvEGWAn)
+[![Зірка на GitHub](https://img.shields.io/badge/Star_on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sunmeat/prism)
+[![Сайт розробника](https://img.shields.io/badge/sunmeat.dev-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://sunmeat.dev/)
+
+---
+
+**Створено з допитливістю. Відкрито для спільноти.**
+
+Copyright © 2026 Oleksandr Zahoruiko · [sunmeat.dev](https://sunmeat.dev/)
